@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  런처 아이콘 = 정지 팔각형. DESIGN.md 3절이 위험 신호의 도형으로 정한 것과 같은 형태다.
+  아이콘 정식 디자인은 P1 이지만, 기본 안드로이드 로봇을 두면 앱 정체가 안 보여서
+  최소한 제품의 기호는 맞춰 둔다. 108x108 중 안전영역(중앙 72dp)에 들어가도록 그렸다.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 정팔각형: 한 변이 위로 오도록. 중심 54, 외접원 반지름 26 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M43.23,28.0 L64.77,28.0 L80.0,43.23 L80.0,64.77 L64.77,80.0 L43.23,80.0 L28.0,64.77 L28.0,43.23 Z" />
+</vector>

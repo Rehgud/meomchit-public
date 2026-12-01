@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application
+        android:networkSecurityConfig="@xml/network_security_config"
+        tools:replace="android:networkSecurityConfig">
+
+        <!--
+          ⑤ 개발용 푸시 입구. FCM 이 붙기 전까지 adb 가 서버1 역할을 한다. 명령은 android/tools/push.sh 참조
+          (XML 주석 안에는 이중 하이픈을 쓸 수 없어 여기 적지 않는다).
+          exported=true 에 permission 없음이 shell 에서 닿는 유일한 조합이다(조사 실측: 서명 권한이나
+          exported=false 는 거부 로그도 없이 무성 실패). 그래서 시연 빌드(uiPlayground=false)에서는
+          enabled=false 로 컴포넌트 자체를 끈다. 꺼진 컴포넌트는 명시 인텐트로도 못 깨운다.
+        -->
+        <receiver
+            android:name=".dev.DevPushReceiver"
+            android:enabled="${devPush}"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.meomchit.dev.PUSH" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

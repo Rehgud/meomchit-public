@@ -1,0 +1,4 @@
+id,text,label,category,source,collected_at,notes
+example-1,"[Web발신] [국민은행] [이름]님 계좌가 정지되었습니다 긴급 확인 http://example-bank.tk/login",1,금융사칭,가족폰,2026-07-22,예시-삭제하고쓰세요
+example-2,"[Web발신] 택배 주소불명으로 반송예정 확인바랍니다 http://example.tk/tracking",1,택배·배송,커뮤니티제보,2026-07-22,예시-삭제하고쓰세요
+example-3,"내일 3시 회의 자료 메일로 보냈습니다 확인 부탁드려요",0,,본인폰,2026-07-22,정상예시-삭제하고쓰세요

@@ -1,0 +1,25 @@
+services:
+  browser-sandbox:
+    build: .
+    init: true
+    user: pwuser
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=256m
+      - /home/pwuser/.cache:rw,noexec,nosuid,size=256m
+    ports:
+      # The renderer is an internal service; never publish it on the LAN.
+      - "127.0.0.1:3010:3010"
+    environment:
+      SANDBOX_ANALYZER_TOKEN: ${SANDBOX_ANALYZER_TOKEN:?set-a-random-internal-token}
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+      # Docker default profile + clone/unshare/setns/chroot for the Chromium
+      # namespace sandbox (main.py launches with chromium_sandbox=True).
+      - seccomp=./chromium-seccomp.json
+    pids_limit: 128
+    mem_limit: 1g
+    cpus: 1.0
+    restart: "no"

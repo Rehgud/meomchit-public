@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Compose 가 실제 색을 그리므로 여기는 시스템 창(상태바·내비바)만 맞춘다.
+      휴대폰이 다크 모드면 values-night 가 쓰인다(2026-10-25).
+    -->
+    <style name="Theme.Meomchit" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFF2F2F2</item>
+        <item name="android:statusBarColor">#FFFFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">#FFFFFFFF</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

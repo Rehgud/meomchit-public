@@ -1,0 +1,13 @@
+# Gradle
+.gradle/
+build/
+local.properties
+
+# Android Studio (이 프로젝트는 CLI 로만 빌드하지만, 팀원이 열 수 있으므로 막아둔다)
+*.iml
+.idea/
+captures/
+
+# 빌드 산출물
+*.apk
+*.aab

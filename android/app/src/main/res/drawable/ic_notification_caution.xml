@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  🟡 알림 상태바 아이콘 — 정삼각형(꼭짓점 위) + 느낌표 구멍. 24dp 격자, 흰 실루엣.
+  SignalMark.drawCautionTriangle 과 같은 산식이다: b=22 (x 1~23), h=0.866·b=19.05,
+  세로 중심 12 → top=2.47, bottom=21.53. 느낌표는 SignalMark 와 같은 비율
+  (막대 top+0.36h ~ +0.32h, 점 top+0.78h, 폭 0.11b≈2.4)이며 evenOdd 로 뚫는다.
+  DESIGN 3절: 알림도 신호등이다 — 🔴 팔각형 / 🟡 삼각형이 색 없이도 갈린다.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M12,2.47 L23,21.53 L1,21.53 Z M10.8,9.33 L13.2,9.33 L13.2,15.43 L10.8,15.43 Z M10.8,17.33 L13.2,17.33 L13.2,19.73 L10.8,19.73 Z" />
+</vector>

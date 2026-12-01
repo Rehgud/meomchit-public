@@ -1,0 +1,70 @@
+# === 공통 ===
+.env
+.env.local
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# === Python (server, ml) ===
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3-shm
+*.sqlite3-wal
+*.fcm-worker.lock
+server/data/*.db.*
+server/data/fcm-device-check-*.json
+
+# === 데이터 / 모델 ===
+# 대용량 원본 데이터셋(KISA·PhiUSIIL 등)·학습 모델은 커밋 금지 → 각자 다운로드/팀 드라이브
+ml/data/*
+!ml/data/README.md
+# 팀원이 수집한 (마스킹된) 데이터만 예외적으로 추적
+!ml/data/collected/
+# 외부 공개셋은 커밋 금지(라이선스·용량) — 단 출처·라이선스 고지 README 는 추적해야 한다
+!ml/data/public/
+ml/data/public/*
+!ml/data/public/README.md
+ml/models/
+ml/model/*/checkpoints/
+*.tsv
+*.zip
+*.bin
+*.pt
+*.pth
+*.onnx
+*.h5
+*.safetensors
+
+# === Android ===
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
+android/.cxx/
+*.apk
+*.keystore
+*.jks
+
+# === Firebase (비밀키 커밋 금지) ===
+google-services.json
+serviceAccountKey*.json
+firebase-service-account*.json
+*-firebase-adminsdk-*.json

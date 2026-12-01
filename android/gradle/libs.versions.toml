@@ -1,0 +1,78 @@
+# 멈칫 — 빌드 버전 카탈로그
+# 버전 번호는 오직 여기에만 적는다. build.gradle.kts 에 숫자를 직접 쓰지 말 것.
+#
+# 스택 선택 근거: AGP 9.x 는 built-in Kotlin 으로 동작 방식이 바뀌어 웹에 있는 자료
+# 대부분(AGP 8.x 기준)이 그대로 적용되지 않는다. 혼자 앱을 만드는 상황에서 검색 가능성이
+# 안정성보다 중요해서 AGP 8.7.x 라인으로 고정했다. 올릴 일이 생기면 AGP·Kotlin·KSP·
+# Compose BOM 을 한 세트로 같이 올린다.
+
+[versions]
+agp = "8.7.3"
+kotlin = "2.0.21"
+ksp = "2.0.21-1.0.28"          # 접두사가 kotlin 버전과 정확히 일치해야 한다
+room = "2.6.1"
+retrofit = "2.11.0"
+serialization = "1.7.3"
+okhttp = "4.12.0"
+composeBom = "2024.12.01"
+coreKtx = "1.15.0"
+activityCompose = "1.9.3"
+lifecycle = "2.8.7"
+# ⑧ FCM. 위 툴체인(AGP 8.7·Kotlin 2.0·Compose BOM 2024.12)과 같은 시기 라인. 올릴 땐 위 세트와 같이 올린다.
+firebaseBom = "33.7.0"
+googleServices = "4.4.2"
+
+[libraries]
+androidx-core-ktx             = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
+androidx-activity-compose     = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
+androidx-lifecycle-runtime    = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "lifecycle" }
+androidx-lifecycle-vm-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+# collectAsStateWithLifecycle · LocalLifecycleOwner. viewmodel-compose 를 타고 들어오긴 하지만
+# 우리가 직접 쓰는 API 라 전이 의존에 기대지 않고 명시한다(③단계).
+androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+
+# Compose BOM 이 버전을 결정하므로 아래 compose 아티팩트에는 version 을 적지 않는다.
+compose-bom                = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
+compose-ui                 = { module = "androidx.compose.ui:ui" }
+compose-ui-graphics        = { module = "androidx.compose.ui:ui-graphics" }
+compose-ui-tooling         = { module = "androidx.compose.ui:ui-tooling" }
+compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
+compose-foundation         = { module = "androidx.compose.foundation:foundation" }
+# material3 는 의도적으로 넣지 않는다.
+#   Card/FilledTonalButton/TopAppBar/ListItem/Divider/Chip/Switch/MaterialTheme 을
+#   실수로도 쓸 수 없게 만들고, MaterialTheme 을 호출하지 않으므로 템플릿 보라색
+#   (Purple40/Purple80/PurpleGrey40)이 남을 코드 경로가 물리적으로 존재하지 않는다.
+#   대신 MeomchitTheme 이 CompositionLocal 로 색·타입·치수를 내려보낸다.
+
+# Room — ①단계에서는 배선만. 실제 사용은 ⑥(정책 캐시)부터.
+room-runtime  = { module = "androidx.room:room-runtime",  version.ref = "room" }
+room-ktx      = { module = "androidx.room:room-ktx",      version.ref = "room" }
+room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
+
+# Retrofit / OkHttp — ①단계에서는 배선만. 실제 호출은 ③(/v1/analyze)부터.
+retrofit         = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
+retrofit-kotlinx = { module = "com.squareup.retrofit2:converter-kotlinx-serialization", version.ref = "retrofit" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+okhttp-bom     = { module = "com.squareup.okhttp3:okhttp-bom", version.ref = "okhttp" }
+okhttp         = { module = "com.squareup.okhttp3:okhttp" }
+okhttp-logging = { module = "com.squareup.okhttp3:logging-interceptor" }
+
+# JVM 단위 테스트. ③단계에서 처음 들어왔다 — 문자에서 URL 을 찾아내는 규칙은
+# 에뮬레이터 루프(문자 몇 통 넣어보기)로는 오탐 경계를 확인할 수 없어서다.
+junit = { module = "junit:junit", version = "4.13.2" }
+
+# ⑧ FCM 수신. 버전은 BoM 이 정한다. analytics 는 넣지 않는다 — 수신·토큰에 필요 없다.
+firebase-bom       = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
+firebase-messaging = { module = "com.google.firebase:firebase-messaging" }
+
+# QR 코드 확인(큐싱). 카메라 미리보기와 인식을 ZXing 하나로 한다 — 휴대폰 안에서 끝나서 망이 없어도 읽힌다.
+# 구글 코드 스캐너는 처음 쓸 때 부품을 내려받아야 해서 발표장 망에 기댄다(2026-10-24). 4.3.0 이 마지막 판이고 androidx 의존이 없다.
+zxing-embedded = { module = "com.journeyapps:zxing-android-embedded", version = "4.3.0" }
+
+[plugins]
+android-application  = { id = "com.android.application", version.ref = "agp" }
+kotlin-android       = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose       = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+ksp                  = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+google-services      = { id = "com.google.gms.google-services", version.ref = "googleServices" }

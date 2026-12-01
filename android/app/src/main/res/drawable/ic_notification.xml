@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  알림 상태바 아이콘. 런처 아이콘과 같은 정지 팔각형이되 **24dp 격자**로 다시 그렸다.
+  안드로이드는 상태바 아이콘을 실루엣으로만 쓰므로(색은 시스템이 정한다)
+  단색 흰색 + 투명 배경이어야 한다. 런처 아이콘(108dp, 안전영역 여백 포함)을 그대로
+  쓰면 축소 후 실제 도형이 12dp 남짓이 되어 알림줄에서 점처럼 보인다.
+
+  좌표: 내접원 반지름(아포템) 11, 중심 12. 한 변의 절반 = 11 * tan(22.5°) = 4.56.
+  런처 아이콘과 같은 산식이다 — 값만 108 격자에서 24 격자로 옮겼다.
+  가운데 금지 막대(폭 0.60·22=13.2, 높이 0.15·22=3.3)를 evenOdd 로 뚫는다 — SignalMark 와 같은 형태.
+  흰 팔각형 실루엣만 있으면 알림창에서 동그란 점으로 읽혔다(2026-09-08 notif_danger 실측).
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M7.44,1.0 L16.56,1.0 L23.0,7.44 L23.0,16.56 L16.56,23.0 L7.44,23.0 L1.0,16.56 L1.0,7.44 Z M5.4,10.35 L18.6,10.35 L18.6,13.65 L5.4,13.65 Z" />
+</vector>

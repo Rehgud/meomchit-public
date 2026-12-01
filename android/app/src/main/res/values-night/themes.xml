@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 휴대폰이 다크 모드일 때의 시스템 창. Compose 가 첫 프레임을 그리기 전 바탕이 흰색으로 번쩍이지 않게 바탕(#121212)을 맞춘다. -->
+    <style name="Theme.Meomchit" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FF121212</item>
+        <item name="android:statusBarColor">#FF121212</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">#FF121212</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

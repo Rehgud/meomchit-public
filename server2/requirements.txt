@@ -1,0 +1,25 @@
+# MVP 최소 의존성. 필요 시 추가하고 PR.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+python-dotenv>=1.0
+requests>=2.31
+tldextract>=5.1
+
+# 선택: KcELECTRA Release 체크포인트 추론
+torch>=2.6,<3
+transformers>=4.48,<5
+
+# 서버 테스트/HTTP 계약 검증
+pytest>=8.0
+httpx>=0.27
+
+# 2차 분석 붙일 때 주석 해제
+# python-whois>=0.9
+# tldextract>=5.1
+
+# AI 고도화 단계 (MVP 이후)
+# xgboost>=2.0
+# scikit-learn>=1.4
+# transformers>=4.40
+# torch>=2.2

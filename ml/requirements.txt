@@ -1,0 +1,15 @@
+# ml/ 트랙 — 모델 학습 환경 (server/와 별개 .venv)
+#
+# torch는 여기 없음 — Windows에서 PyPI 기본 torch는 CPU 전용이라 별도 index로 설치해야 함:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+# (CUDA 12.4 기준. 설치 후 `python -c "import torch; print(torch.cuda.is_available())"` 로 확인)
+
+transformers>=4.40
+scikit-learn>=1.4
+accelerate>=0.30
+pandas>=2.2
+tqdm>=4.66
+
+# notebooks/extract_imessage.py 가 import 하고, 그걸 거쳐 ingest_public_smishing.py 도 필요.
+# PyPI 에 없어서 GitHub 에서 받는다 (모듈명은 typedstream).
+pytypedstream @ git+https://github.com/dgelessus/python-typedstream.git
