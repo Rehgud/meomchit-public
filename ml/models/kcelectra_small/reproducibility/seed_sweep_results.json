@@ -1,0 +1,74 @@
+{
+  "protocol": {
+    "training_rows": 6525,
+    "training_normal": 6407,
+    "training_smishing": 118,
+    "training_sha256": "6a0c4b57dab5cbf08da640902c5918cdd19ced401334cc0c162cc4a1e6c888bb",
+    "evaluation_rows": 326,
+    "evaluation_normal": 238,
+    "evaluation_smishing": 88,
+    "evaluation_sha256": "f1bd93bbe0f248d78b61a08d272df58ba2e558af36dad9ce94f9e94041b63537",
+    "threshold": 0.5,
+    "deterministic": true
+  },
+  "environment": {
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti"
+  },
+  "seeds": {
+    "7": {
+      "model_sha256": "3dc869938ad0fc165247059c3a792b72ffed1d471da7459d4da04481ee9dcc62",
+      "official_score_sha256": "1ec4750e1d60371ae5cdd4cddb79dd65e08cebe9b515d3068b98ee6dcaf59931",
+      "tp": 65,
+      "fp": 1,
+      "fn": 23,
+      "tn": 237,
+      "precision": 0.9848484848484849,
+      "recall": 0.7386363636363636,
+      "f1": 0.8441558441558441,
+      "ap": 0.9026450705848699,
+      "fpr": 0.004201680672268907
+    },
+    "42": {
+      "model_sha256": "ccbaf079b603a13d1726d11dc76b97ba45787422972a7c5c6871d370f12835f7",
+      "official_score_sha256": "de49180aed82de32079ddbc568e68b8551788864dbf5c26a392239fbcd7ba0f7",
+      "tp": 76,
+      "fp": 2,
+      "fn": 12,
+      "tn": 236,
+      "precision": 0.9743589743589743,
+      "recall": 0.8636363636363636,
+      "f1": 0.9156626506024096,
+      "ap": 0.9353205885843963,
+      "fpr": 0.008403361344537815,
+      "repeat_model_sha256_equal": true,
+      "repeat_official_score_sha256_equal": true
+    },
+    "123": {
+      "model_sha256": "16c8b9b4ebfa77fed44935aeb532c7bd7df1c8d6397aeb1a0fff162a913fba74",
+      "official_score_sha256": "dc358b0d46488b55dc956038054ae98a0e808f5bdfdd80753025d7399a225931",
+      "tp": 73,
+      "fp": 2,
+      "fn": 15,
+      "tn": 236,
+      "precision": 0.9733333333333334,
+      "recall": 0.8295454545454546,
+      "f1": 0.8957055214723927,
+      "ap": 0.9352380940287177,
+      "fpr": 0.008403361344537815
+    }
+  },
+  "three_seed_summary": {
+    "precision_mean": 0.9775135975135975,
+    "precision_sample_std": 0.006372865449700583,
+    "recall_mean": 0.8106060606060606,
+    "recall_sample_std": 0.06461637162587872,
+    "f1_mean": 0.8851746720768822,
+    "f1_sample_std": 0.036898237543138,
+    "ap_mean": 0.9244012510659946,
+    "ap_sample_std": 0.01884145013483262,
+    "fpr_mean": 0.0070028011204481795,
+    "fpr_sample_std": 0.0024258414671833014
+  }
+}

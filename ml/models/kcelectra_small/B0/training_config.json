@@ -1,0 +1,42 @@
+{
+  "base": "beomi/KcELECTRA-small-v2022",
+  "epochs_max": 5,
+  "encoder_lr": 2e-05,
+  "classifier_lr": 5e-05,
+  "batch": 32,
+  "positive_batch_fraction": 0.125,
+  "positive_sampling": "uniform source group, then uniform row",
+  "negative_sampling": "each negative once per epoch, without replacement",
+  "weight_decay": 0.03,
+  "dropout": 0.2,
+  "attention_dropout": 0.1,
+  "label_smoothing": 0.02,
+  "rdrop_alpha": 0.5,
+  "url_dropout": 0.05,
+  "ema_decay": 0.99,
+  "kd_alpha_candidates": [
+    0.0,
+    0.35
+  ],
+  "kd_temperature": 3.0,
+  "kd_gate": "only when teacher argmax agrees with existing hard label",
+  "reliability_weights": {
+    "human": 1.0,
+    "auto_original": 0.8,
+    "augmented": 0.6
+  },
+  "max_length": 256,
+  "warmup_ratio": 0.1,
+  "max_grad_norm": 1.0,
+  "seed": 42,
+  "kd_alpha": 0.35,
+  "epochs": 2,
+  "selected_variant": "raw",
+  "optimizer_steps": 458,
+  "rows": 6525,
+  "positives": 118,
+  "each_row_seen_each_epoch": true,
+  "lr_schedule_horizon_epochs": 5,
+  "parameters": 16598402,
+  "teacher_target_sha256": "e337651542d8bbb068ceedd2b0756fab93b8b70e1f3ef311276bbc65b543b3d3"
+}

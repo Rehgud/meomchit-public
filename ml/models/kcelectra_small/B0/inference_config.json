@@ -1,0 +1,12 @@
+{
+  "threshold": 0.5,
+  "label_mapping": {
+    "0": "normal",
+    "1": "smishing"
+  },
+  "max_length": 256,
+  "truncation": "head127_tail127",
+  "preprocessing": "NFKC; replacement character to space; collapse whitespace; URLs/domains/body retained",
+  "single_small_model": true,
+  "score_is_calibrated_probability": false
+}
