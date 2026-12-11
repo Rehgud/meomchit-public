@@ -310,7 +310,7 @@ adb reverse tcp:8001 tcp:8001
 | [ml/](ml/) | Text model training & evaluation code and configs | 김대연 · 국지호 |
 | [docs/](docs/) | API contract, role division, server integration, app UX/design docs | - |
 | [guides/](guides/) | Project overview, technical reviews, Git guide | - |
-| [deliverables/](deliverables/) | Final deliverables (slides, poster, submission docs, demo video) | - |
+| [deliverables/](deliverables/) | Final deliverables (slides, poster, submission docs, demo video, award certificate) | - |
 
 ## Excluded from This Repository
 
@@ -329,6 +329,7 @@ adb reverse tcp:8001 tcp:8001
 | Runbook & Environment Guide | [실행방법_및_구동환경.md](deliverables/final-submission/실행방법_및_구동환경.md) (Korean) | Submitted as of 2026-11-28 (`meomchit-source/` corresponds to this repo root; `apk/` refers to the submission archive) |
 | GTEC Final Presentation | [멈칫_GTEC_최종발표_15장.pdf](deliverables/presentation/멈칫_GTEC_최종발표_15장.pdf) (Korean) | 15 slides, 2026-11-25, original `.pptx` in the same folder |
 | GTEC Exhibition Poster (Final) | [멈칫_GTEC_A1포스터_ver2.0.pdf](deliverables/poster/멈칫_GTEC_A1포스터_ver2.0.pdf) (Korean) | A1 ver2.0, original `.pptx` and earlier versions (ver1.0 · ver1.1 · agreed-upon draft) in the same folder |
+| GTEC Excellence Award Certificate | [멈칫_GTEC_우수상_상장.jpg](deliverables/award/멈칫_GTEC_우수상_상장.jpg) (Korean) | 2026 GTEC Design & Engineering Fair, 2026-12-01, awarded by the Director of the Anchor Project Group, Gyeonggi University of Science and Technology, certificate photo |
 
 ### Key Documentation
 

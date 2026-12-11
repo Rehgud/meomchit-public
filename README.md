@@ -310,7 +310,7 @@ adb reverse tcp:8001 tcp:8001
 | [ml/](ml/) | 문자 모델 학습·평가 코드와 설정 | 김대연·국지호 |
 | [docs/](docs/) | API 계약·역할 분담·서버 연동·앱 UX/디자인 문서 | - |
 | [guides/](guides/) | 프로젝트 개요·기술 리뷰·Git 가이드 | - |
-| [deliverables/](deliverables/) | 최종 산출물(발표·포스터·제출 서류·시연 영상) | - |
+| [deliverables/](deliverables/) | 최종 산출물(발표·포스터·제출 서류·시연 영상·상장) | - |
 
 ## 레포에 넣지 않은 것
 
@@ -329,6 +329,7 @@ adb reverse tcp:8001 tcp:8001
 | 실행 매뉴얼 및 구동 환경 설명서 | [실행방법_및_구동환경.md](deliverables/final-submission/실행방법_및_구동환경.md) | 2026-11-28 기준 제출본(`meomchit-source/`는 이 레포 루트에 해당, `apk/`는 제출 압축본 기준) |
 | GTEC 최종 발표 | [멈칫_GTEC_최종발표_15장.pdf](deliverables/presentation/멈칫_GTEC_최종발표_15장.pdf) | 15장, 2026-11-25, 원본 `.pptx` 같은 폴더 |
 | GTEC 전시 포스터 최종 | [멈칫_GTEC_A1포스터_ver2.0.pdf](deliverables/poster/멈칫_GTEC_A1포스터_ver2.0.pdf) | A1 ver2.0, 원본 `.pptx` 및 이전 판(ver1.0·ver1.1·합의반영본) 같은 폴더 |
+| GTEC 우수상 상장 | [멈칫_GTEC_우수상_상장.jpg](deliverables/award/멈칫_GTEC_우수상_상장.jpg) | 2026 GTEC Design & Engineering Fair, 2026-12-01, 경기과학기술대학교 앵커 사업단장 수여, 상장 사진 |
 
 ### 주요 문서
 
