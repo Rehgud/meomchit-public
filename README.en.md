@@ -155,6 +155,11 @@ sequenceDiagram
 ### System Architecture
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 260
+---
 flowchart TB
     subgraph GCP["Single Google Cloud VM · 4 Containers"]
         AN["Server 2 · Analysis<br/>URL rules · Text model"]

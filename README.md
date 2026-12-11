@@ -155,6 +155,11 @@ sequenceDiagram
 ### 시스템 구성
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 260
+---
 flowchart TB
     subgraph GCP["Google Cloud 서버 한 대 · 컨테이너 4개"]
         AN["서버2 · 분석<br/>주소 규칙 · 문자 모델"]
