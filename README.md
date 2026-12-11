@@ -7,6 +7,8 @@
 멈칫(MEOMCHIT)은 QR 코드나 가족 휴대폰으로 온 문자·장문 문자(MMS) 속 링크를 열기 전에 서버가 대신 검사하고, 위험하면 경고 화면에서 멈추게 한 뒤 보호자에게 알리는 안드로이드 앱과 분석 서버입니다. 보호자와 가족은 같은 앱을 설치하고 첫 화면에서 역할("이 휴대폰 지키기" / "가족 휴대폰 지켜보기")만 고릅니다. 경기과학기술대학교 인공지능학과 4조가 2026년 7월부터 11월까지 제작해 2026-11-25 GTEC 최종 발표에서 선보인 캡스톤디자인 졸업작품이자 연구 프로토타입입니다.
 
 <p align="center">
+  <a href="deliverables/award/멈칫_GTEC_우수상_상장.jpg"><img src="https://img.shields.io/badge/2026%20GTEC%20Design%20%26%20Engineering%20Fair-%EC%9A%B0%EC%88%98%EC%83%81-9A7400" alt="2026 GTEC Design &amp; Engineering Fair 우수상"></a>
+  <br>
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 8.0 이상">
   <img src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin, Jetpack Compose">
   <img src="https://img.shields.io/badge/FastAPI-Python%203.12-009688?logo=fastapi&logoColor=white" alt="FastAPI, Python 3.12">

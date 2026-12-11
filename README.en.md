@@ -7,6 +7,8 @@
 Meomchit (MEOMCHIT / 멈칫) is an Android app and analysis server that inspects links inside QR codes or SMS/MMS messages on a family member's phone before they are opened, pauses the user at a warning screen if risky, and notifies a guardian. Both the guardian and the family member install the same app and simply select their role on the first screen ("Protect This Phone" / "Watch Family's Phone"). It was built by Team 4, Department of Artificial Intelligence, Gyeonggi University of Science and Technology (GTEC), from July to November 2026 as a capstone design graduation project and research prototype presented at the GTEC final presentation on 2026-11-25.
 
 <p align="center">
+  <a href="deliverables/award/멈칫_GTEC_우수상_상장.jpg"><img src="https://img.shields.io/badge/2026%20GTEC%20Design%20%26%20Engineering%20Fair-Excellence%20Award-9A7400" alt="Excellence Award, 2026 GTEC Design &amp; Engineering Fair"></a>
+  <br>
   <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white" alt="Android 8.0+">
   <img src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin, Jetpack Compose">
   <img src="https://img.shields.io/badge/FastAPI-Python%203.12-009688?logo=fastapi&logoColor=white" alt="FastAPI, Python 3.12">
