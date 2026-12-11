@@ -156,27 +156,26 @@ sequenceDiagram
 
 ```mermaid
 flowchart TB
-    F["Family Phone · Meomchit App<br/>SMS · MMS · QR checks<br/>Warning · Block screens"]
     subgraph GCP["Single Google Cloud VM · 4 Containers"]
-        CADDY["Caddy<br/>HTTPS Gateway"]
         AN["Server 2 · Analysis<br/>URL rules · Text model"]
         SB["Isolated Browser<br/>Playwright · Chromium"]
         CORE["Server 1 · Core<br/>Verdict logs · Family link<br/>Block policy"]
+        CADDY["Caddy<br/>HTTPS Gateway"]
     end
     GSB[("Google Safe Browsing")]
     FCM{{"Firebase Push"}}
+    F["Family Phone · Meomchit App<br/>SMS · MMS · QR checks<br/>Warning · Block screens"]
     G["Guardian Phone · Meomchit App"]
-    F -- "Body · Sender · Link" --> CADDY
-    CADDY --> AN
     AN -- "Reported URL?" --> GSB
     AN -- "Open remotely" --> SB
-    AN -. "Verdict · Reasons" .-> F
-    AN -- "Danger · Caution event (body excluded)" --> CORE
+    AN -- "Danger · Caution event<br/>(body excluded)" --> CORE
+    AN <--> CADDY
+    CORE <--> CADDY
     CORE --> FCM
-    FCM -- "Alert" --> G
-    G -- "[Block]" --> CADDY
-    CADDY --> CORE
+    CADDY <-- "Body · Sender · Link<br/>⇄ Verdict · Reasons" --> F
+    CADDY <-- "[Block] · Alert list" --> G
     FCM -- "Block policy" --> F
+    FCM -- "Alert" --> G
 ```
 
 When the Android app (Kotlin · Jetpack Compose) captures an SMS or QR link and sends it to the server, four containers on a single Google Cloud VM (e2-medium, Seoul region) share the workload. Caddy at the gateway routes HTTPS requests to two FastAPI servers: the Core Server (Server 1) and the Analysis Server (Server 2). Server 2 opens links inside an isolated browser container (Playwright · Chromium) and reports Danger or Caution events to Server 1. Server 1 manages verdict logs, family links, and block policies, and uses Firebase Cloud Messaging to deliver alerts to the guardian and block policies to the family phone.

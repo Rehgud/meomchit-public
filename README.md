@@ -156,27 +156,26 @@ sequenceDiagram
 
 ```mermaid
 flowchart TB
-    F["가족 휴대폰 · 멈칫 앱<br/>문자 · 장문 · QR 검사<br/>경고 · 차단 화면"]
     subgraph GCP["Google Cloud 서버 한 대 · 컨테이너 4개"]
-        CADDY["Caddy<br/>HTTPS 입구"]
         AN["서버2 · 분석<br/>주소 규칙 · 문자 모델"]
         SB["격리 브라우저<br/>Playwright · Chromium"]
         CORE["서버1 · 운영<br/>판정 기록 · 가족 연결<br/>차단 정책"]
+        CADDY["Caddy<br/>HTTPS 입구"]
     end
     GSB[("Google Safe Browsing")]
     FCM{{"Firebase 푸시"}}
+    F["가족 휴대폰 · 멈칫 앱<br/>문자 · 장문 · QR 검사<br/>경고 · 차단 화면"]
     G["보호자 휴대폰 · 멈칫 앱"]
-    F -- "본문 · 발신번호 · 링크" --> CADDY
-    CADDY --> AN
     AN -- "신고된 주소인가?" --> GSB
     AN -- "대신 열어 보기" --> SB
-    AN -. "판정 · 근거" .-> F
-    AN -- "위험 · 주의 이벤트 (본문 제외)" --> CORE
+    AN -- "위험 · 주의 이벤트<br/>(본문 제외)" --> CORE
+    AN <--> CADDY
+    CORE <--> CADDY
     CORE --> FCM
-    FCM -- "알림" --> G
-    G -- "[차단하기]" --> CADDY
-    CADDY --> CORE
+    CADDY <-- "본문 · 발신번호 · 링크<br/>⇄ 판정 · 근거" --> F
+    CADDY <-- "[차단하기] · 알림 목록" --> G
     FCM -- "차단 정책" --> F
+    FCM -- "알림" --> G
 ```
 
 안드로이드 앱(Kotlin·Jetpack Compose)이 문자와 QR 링크를 받아 서버로 보내면, Google Cloud 서울 리전의 서버 한 대(e2-medium)에서 컨테이너 4개가 일을 나눕니다. 입구의 Caddy가 HTTPS 요청을 두 FastAPI 서버인 운영 서버(서버1)와 분석 서버(서버2)로 넘기고, 분석 서버는 격리 브라우저(Playwright·Chromium) 컨테이너로 링크를 대신 열어 본 뒤 위험이나 주의로 판정하면 운영 서버에 보고합니다. 운영 서버는 판정 기록·가족 연결·차단 정책을 관리하고, Firebase Cloud Messaging으로 보호자에게는 알림을, 가족 휴대폰에는 차단 정책을 보냅니다.
